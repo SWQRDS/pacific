@@ -1,0 +1,71 @@
+accessWidener	v2	official
+
+# Minecraft
+accessible	field	net/minecraft/client/Minecraft	rightClickDelay	I
+accessible	field	net/minecraft/client/Minecraft	fps	I
+accessible	field	net/minecraft/client/gui/screens/ConnectScreen	aborted	Z
+accessible	field	net/minecraft/client/gui/screens/ConnectScreen	connection	Lnet/minecraft/network/Connection;
+accessible	field	net/minecraft/client/gui/screens/ConnectScreen	channelFuture	Lio/netty/channel/ChannelFuture;
+accessible	field	net/minecraft/client/gui/screens/DisconnectedScreen	details	Lnet/minecraft/network/DisconnectionDetails;
+
+# Camera
+accessible	field	net/minecraft/client/Camera	xRot	F
+accessible	field	net/minecraft/client/Camera	yRot	F
+
+# LocalPlayer
+accessible	field	net/minecraft/client/player/LocalPlayer	positionReminder	I
+accessible	field	net/minecraft/client/player/LocalPlayer	yRotLast	F
+accessible	field	net/minecraft/client/player/LocalPlayer	xRotLast	F
+accessible	field	net/minecraft/client/player/LocalPlayer	xLast	D
+accessible	field	net/minecraft/client/player/LocalPlayer	zLast	D
+
+# MultiPlayerGameMode
+accessible	method	net/minecraft/client/multiplayer/MultiPlayerGameMode	ensureHasSentCarriedItem	()V
+
+# InputConstants
+accessible	field	com/mojang/blaze3d/platform/InputConstants$Type	map	Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
+
+# GuiGraphics (the old-API view of GuiGraphicsExtractor shares its pose and render state)
+accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	guiRenderState	Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+accessible	method	net/minecraft/client/gui/GuiGraphicsExtractor	<init>	(Lnet/minecraft/client/Minecraft;Lorg/joml/Matrix3x2fStack;Lnet/minecraft/client/renderer/state/gui/GuiRenderState;II)V
+
+# Render pipelines: the snippets and register are private
+accessible	field	net/minecraft/client/renderer/RenderPipelines	GLOBALS_SNIPPET	Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
+accessible	field	net/minecraft/client/renderer/RenderPipelines	MATRICES_FOG_SNIPPET	Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
+accessible	field	net/minecraft/client/renderer/RenderPipelines	DEBUG_FILLED_SNIPPET	Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
+accessible	field	net/minecraft/client/renderer/RenderPipelines	LINES_SNIPPET	Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
+accessible	field	net/minecraft/client/renderer/RenderPipelines	GUI_TEXTURED_SNIPPET	Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
+accessible	field	net/minecraft/client/renderer/RenderPipelines	GUI_SNIPPET	Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;
+accessible	method	net/minecraft/client/renderer/RenderPipelines	register	(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;
+accessible	method	net/minecraft/client/renderer/rendertype/RenderType	create	(Ljava/lang/String;Lnet/minecraft/client/renderer/rendertype/RenderSetup;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+accessible	class	net/minecraft/client/gui/components/AbstractSelectionList$Entry
+
+# LevelRenderer: the entity outline target (Shaders composite)
+accessible	field	net/minecraft/client/renderer/LevelRenderer	entityOutlineTarget	Lcom/mojang/blaze3d/pipeline/RenderTarget;
+
+# Window: AntiQuit clears a close request it intercepted
+accessible	field	com/mojang/blaze3d/platform/Window	shouldClose	Z
+accessible	method	net/minecraft/client/renderer/RenderPipelines	registerOptional	(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;
+# GuiGraphics view shares the extractor's scissor stack (so text drawn through it is clipped too)
+accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	scissorStack	Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;
+mutable	field	net/minecraft/client/gui/GuiGraphicsExtractor	scissorStack	Lnet/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack;
+accessible	class	net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack
+
+# PlayerInfo
+accessible	method	net/minecraft/client/multiplayer/PlayerInfo	setLatency	(I)V
+
+# ClientAvatarState (ElytraFly Bounce: no view bob while gliding)
+accessible	field	net/minecraft/client/entity/ClientAvatarState	walkDist	F
+mutable	field	net/minecraft/client/entity/ClientAvatarState	walkDist	F
+
+# BaseSpawner (NewChunks Dungeons: an activated spawner has left its first delay of 20)
+accessible	field	net/minecraft/world/level/BaseSpawner	spawnDelay	I
+accessible	field	net/minecraft/world/entity/LivingEntity	attackStrengthTicker	I
+accessible	field	net/minecraft/world/entity/projectile/FireworkRocketEntity	life	I
+accessible	field	net/minecraft/world/entity/projectile/FireworkRocketEntity	attachedToEntity	Lnet/minecraft/world/entity/LivingEntity;
+accessible	method	net/minecraft/client/Minecraft	startAttack	()Z
+accessible	field	net/minecraft/client/player/ClientInput	moveVector	Lnet/minecraft/world/phys/Vec2;
+
+# KillEffects anvil
+accessible	field	net/minecraft/world/entity/item/FallingBlockEntity	blockState	Lnet/minecraft/world/level/block/state/BlockState;
+mutable	field	net/minecraft/world/entity/item/FallingBlockEntity	blockState	Lnet/minecraft/world/level/block/state/BlockState;

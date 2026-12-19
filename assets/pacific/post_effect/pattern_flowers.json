@@ -1,0 +1,118 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "pacific:post/pattern_flowers",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main",
+          "bilinear": false
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "PatternConfig": [
+          {
+            "name": "shapeMode",
+            "type": "int",
+            "value": 2
+          },
+          {
+            "name": "fillAlpha",
+            "type": "float",
+            "value": 0.6
+          },
+          {
+            "name": "outlineAlpha",
+            "type": "float",
+            "value": 1.0
+          },
+          {
+            "name": "quality",
+            "type": "int",
+            "value": 1
+          },
+          {
+            "name": "glow",
+            "type": "int",
+            "value": 0
+          },
+          {
+            "name": "time",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "scale",
+            "type": "float",
+            "value": 1.0
+          },
+          {
+            "name": "unused",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "color1",
+            "type": "vec4",
+            "value": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "color2",
+            "type": "vec4",
+            "value": [
+              0.37,
+              0.88,
+              0.71,
+              1
+            ]
+          },
+          {
+            "name": "color3",
+            "type": "vec4",
+            "value": [
+              0.5,
+              0.3,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "output": "minecraft:main"
+    }
+  ]
+}

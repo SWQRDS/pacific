@@ -1,0 +1,128 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "pacific:post/solid",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main",
+          "bilinear": true
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "SolidConfig": [
+          {
+            "name": "shapeMode",
+            "type": "int",
+            "value": 2
+          },
+          {
+            "name": "fillOpacity",
+            "type": "float",
+            "value": 1.0
+          },
+          {
+            "name": "gradientColor1",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "name": "gradientColor",
+            "type": "vec4",
+            "value": [
+              0.37,
+              0.88,
+              0.71,
+              1.0
+            ]
+          },
+          {
+            "name": "gradientEnabled",
+            "type": "int",
+            "value": 0
+          },
+          {
+            "name": "gradientSpeed",
+            "type": "float",
+            "value": 1.0
+          },
+          {
+            "name": "gradientScale",
+            "type": "float",
+            "value": 1.5
+          },
+          {
+            "name": "gradientTime",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "outlineCustom",
+            "type": "int",
+            "value": 0
+          },
+          {
+            "name": "outlineColor1",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "name": "outlineColor2",
+            "type": "vec4",
+            "value": [
+              0.37,
+              0.88,
+              0.71,
+              1.0
+            ]
+          },
+          {
+            "name": "outlineWidth",
+            "type": "int",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "output": "minecraft:main"
+    }
+  ]
+}

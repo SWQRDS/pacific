@@ -1,0 +1,5 @@
+Tung Tung Tung Sahur for Horror by Alex CGW (@alex.cgwarrior).
+https://sketchfab.com/3d-models/tung-tung-tung-sahur-for-horror-free-download-235b2081d4c14ce8af683497198cf07f
+
+Converted from the supplied Sahur_Fear.fbx to a static OBJ for ModelChanger.
+Uses the original base-color texture resized to 2048 × 2048.

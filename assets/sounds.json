@@ -1,0 +1,42 @@
+{
+  "hover": {
+    "sounds": [
+      "pacific:hover"
+    ]
+  },
+  "off": {
+    "sounds": [
+      "pacific:off"
+    ]
+  },
+  "on": {
+    "sounds": [
+      "pacific:on"
+    ]
+  },
+  "sound1": {
+    "sounds": [
+      "pacific:sound1"
+    ]
+  },
+  "sound2": {
+    "sounds": [
+      "pacific:sound2"
+    ]
+  },
+  "thdisable": {
+    "sounds": [
+      "pacific:thdisable"
+    ]
+  },
+  "thenable": {
+    "sounds": [
+      "pacific:thenable"
+    ]
+  },
+  "typing": {
+    "sounds": [
+      "pacific:typing"
+    ]
+  }
+}

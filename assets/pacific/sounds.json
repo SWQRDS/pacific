@@ -1,0 +1,17 @@
+{
+  "health": {
+    "sounds": [
+      "pacific:health"
+    ]
+  },
+  "end_of_small_sanctuary": {
+    "sounds": [
+      "pacific:songs/end_of_small_sanctuary"
+    ]
+  },
+  "mall_scene": {
+    "sounds": [
+      "pacific:songs/mall_scene"
+    ]
+  }
+}
